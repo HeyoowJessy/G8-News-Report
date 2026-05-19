@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive News Report Lesson</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Fredoka',sans-serif;
+    touch-action:manipulation;
+}
+
+body{
+    background:linear-gradient(135deg,#344e41,#588157,#a3b18a,#3a5a40);
+    color:#fefae0;
+    overflow-x:hidden;
+}
+
+.page{min-height:100vh;padding:25px;}
+.hidden{display:none;}
+
+.title,.section-title,.icon-title,.highlight,.yellow-text,.news-overlay h2,.w-card h3{
+    color:#ffe8a3;
+    text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;
+}
+
+.title{text-align:center;font-size:55px;margin-top:20px;}
+.subtitle{text-align:center;margin-top:15px;font-size:34px;}
+
+.prepared{
+    text-align:center;
+    margin-top:40px;
+    font-size:45px;
+    color:#ffe8a3;
+    text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;
+}
+
+.qr-home{text-align:center;margin-top:30px;}
+
+.qr-home button,.qr-close,.pick-btn,.controls button,.inside-controls button{
+    background:#bc6c25;
+    color:white;
+    border:none;
+    border-radius:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.qr-home button{padding:18px 30px;font-size:35px;}
+
+.qr-popup{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+}
+
+.qr-popup-content{
+    background:#fefae0;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:600px;
+}
+
+.qr-popup-content img{
+    width:320px;
+    height:320px;
+    object-fit:contain;
+    background:white;
+    padding:10px;
+    border-radius:20px;
+}
+
+.qr-popup-content h2{
+    color:#344e41;
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.qr-close{margin-top:20px;padding:15px 25px;font-size:30px;}
+
+.home-icons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:35px;
+    margin-top:60px;
+}
+
+.icon-card{
+    width:360px;
+    min-height:380px;
+    background:rgba(255,255,255,0.10);
+    border:4px solid rgba(255,255,255,0.25);
+    border-radius:30px;
+    padding:25px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.icon-card:hover{transform:translateY(-8px) scale(1.03);background:rgba(255,255,255,0.18);}
+.icon{font-size:120px;text-align:center;}
+.icon-title{text-align:center;margin-top:15px;font-size:55px;}
+.icon-desc{text-align:center;margin-top:20px;font-size:32px;line-height:1.5;}
+
+.back-btn{
+    background:#dda15e;
+    color:#283618;
+    border:none;
+    padding:18px 30px;
+    border-radius:18px;
+    font-size:40px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.section-title{text-align:center;font-size:55px;margin:25px 0;}
+
+.lesson-box{
+    background:rgba(255,255,255,0.10);
+    padding:30px;
+    border-radius:25px;
+    margin-bottom:25px;
+    font-size:40px;
+    line-height:1.5;
+}
+
+.reporter-img{
+    display:block;
+    width:300px;
+    max-width:80%;
+    margin:0 auto 25px auto;
+    border-radius:25px;
+    border:6px solid #ffe8a3;
+    background:#fefae0;
+}
+
+.w-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+    margin-top:20px;
+}
+
+.w-card{
+    background:#606c38;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+}
+
+.w-card h3{font-size:38px;}
+
+.sample-article-box{
+    background:#fefae0;
+    color:#283618;
+    border:6px solid #344e41;
+    padding:25px;
+    border-radius:22px;
+    margin-top:18px;
+    font-size:38px;
+    line-height:1.5;
+}
+
+.news-headline{
+    background:#606c38;
+    padding:20px;
+    border-radius:18px;
+    margin:15px 0;
+    font-size:40px;
+    border:3px solid #ffe8a3;
+    color:#ffe8a3;
+    text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;
+}
+
+.pick-btn{padding:18px 30px;font-size:35px;}
+
+.qr-box{
+    background:rgba(255,255,255,0.10);
+    padding:30px;
+    border-radius:25px;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.qr-box img{
+    width:260px;
+    height:260px;
+    background:white;
+    padding:12px;
+    border-radius:20px;
+}
+
+.sdg-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.sdg-card{
+    border-radius:25px;
+    padding:25px;
+    min-height:420px;
+    font-size:35px;
+    color:#fff2b2;
+    text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;
+}
+
+.sdg-card h2{font-size:55px;}
+.sdg-card h3{font-size:40px;margin-top:10px;}
+.sdg-card p{margin-top:15px;line-height:1.4;}
+
+.sdg-card button{
+    margin-top:18px;
+    width:100%;
+    background:rgba(255,255,255,0.18);
+    color:#fff2b2;
+    border:3px solid #ffe8a3;
+    padding:15px;
+    border-radius:15px;
+    font-size:34px;
+    cursor:pointer;
+    text-align:left;
+    text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;
+}
+
+.green-screen-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+}
+
+.screen{
+    width:95%;
+    max-width:1300px;
+    height:700px;
+    border-radius:30px;
+    overflow:hidden;
+    position:relative;
+    border:8px solid #fefae0;
+    background-size:cover;
+    background-position:center;
+}
+
+.live-stamp{
+    position:absolute;
+    top:25px;
+    left:25px;
+    background:#b91c1c;
+    color:white;
+    padding:12px 25px;
+    border-radius:12px;
+    font-size:38px;
+    font-weight:bold;
+    z-index:3;
+    text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.inside-controls{
+    position:absolute;
+    top:25px;
+    right:25px;
+    z-index:4;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:flex-end;
+    max-width:720px;
+}
+
+.inside-controls button{
+    padding:10px 14px;
+    font-size:26px;
+    border-radius:14px;
+    background:rgba(52,78,65,0.92);
+    border:3px solid #ffe8a3;
+}
+
+.audio-btn{
+    background:#7c2d12 !important;
+}
+
+.news-overlay{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    background:rgba(0,0,0,0.7);
+    padding:25px;
+    z-index:2;
+}
+
+.news-overlay h2{font-size:55px;}
+.news-overlay p{font-size:38px;margin-top:10px;}
+
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+}
+
+.controls button{padding:18px 28px;font-size:38px;}
+
+.fullscreen-btn{background:#588157 !important;}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+    overflow:auto;
+}
+
+.modal-content{
+    background:#fefae0;
+    color:#283618;
+    margin:3% auto;
+    padding:30px;
+    border-radius:25px;
+    width:90%;
+    max-width:1100px;
+    font-size:38px;
+    line-height:1.5;
+}
+
+.modal-content h2{
+    font-size:55px;
+    color:#344e41;
+    margin-bottom:20px;
+}
+
+.modal-content img{
+    width:100%;
+    max-height:420px;
+    object-fit:cover;
+    border-radius:20px;
+    margin:20px 0;
+    border:5px solid #344e41;
+    background:#ddd;
+}
+
+.close-btn{
+    background:#bc6c25;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    border-radius:15px;
+    font-size:38px;
+    cursor:pointer;
+    float:right;
+}
+
+@media(max-width:900px){
+    .sdg-grid{grid-template-columns:1fr;}
+    .w-grid{grid-template-columns:repeat(3,1fr);}
+    .title,.section-title{font-size:42px;}
+    .lesson-box,.modal-content,.sample-article-box{font-size:28px;}
+    .screen{height:450px;}
+    .inside-controls button{font-size:20px;padding:8px 10px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgAudio" src="background.mp4" loop></audio>
+
+<div class="page" id="homePage">
+
+    <h1 class="title">📰 Interactive News Report Lesson</h1>
+
+    <p class="subtitle">News Reporting, 5W1H, and Sustainable Development Goals</p>
+
+    <div class="home-icons">
+
+        <div class="icon-card" onclick="showPage('newsPage')">
+            <div class="icon">📺</div>
+            <div class="icon-title">News</div>
+            <div class="icon-desc">Learn news report, reporter, and 5W1H.</div>
+        </div>
+
+        <div class="icon-card" onclick="showPage('sdgPage')">
+            <div class="icon">🌍</div>
+            <div class="icon-title">SDGs</div>
+            <div class="icon-desc">Learn SDG 7, 11, 12, 13, 14, and 15.</div>
+        </div>
+
+        <div class="icon-card" onclick="showPage('taskPage')">
+            <div class="icon">🎤</div>
+            <div class="icon-title">Task</div>
+            <div class="icon-desc">Use backgrounds for news reporting.</div>
+        </div>
+
+    </div>
+
+    <p class="prepared">Prepared by: Teacher Jessy</p>
+
+    <div class="qr-home">
+        <button onclick="openQR()">📱 QR Code</button>
+    </div>
+
+</div>
+
+<div class="page hidden" id="newsPage">
+
+    <button class="back-btn" onclick="showPage('homePage')">⬅ Home</button>
+
+    <h1 class="section-title">📺 What is a News Report?</h1>
+
+    <div class="lesson-box">
+
+        <img class="reporter-img" src="reporter.jpg" alt="Reporter">
+
+        A <span class="highlight">news report</span> tells people about important events.
+        It gives facts about what happened, where it happened, and why it matters.
+    </div>
+
+    <div class="lesson-box">
+        A <span class="highlight">news caster or reporter</span> is the person who gathers,
+        writes, and delivers the news on TV, radio, newspapers, or online.
+    </div>
+
+    <div class="lesson-box">
+
+        <h2 class="yellow-text">5W1H Questions</h2>
+
+        <div class="w-grid">
+            <div class="w-card"><h3>WHO</h3></div>
+            <div class="w-card"><h3>WHAT</h3></div>
+            <div class="w-card"><h3>WHEN</h3></div>
+            <div class="w-card"><h3>WHERE</h3></div>
+            <div class="w-card"><h3>WHY</h3></div>
+            <div class="w-card"><h3>HOW</h3></div>
+        </div>
+
+    </div>
+
+    <div class="lesson-box">
+
+        <h2 class="yellow-text">Sample News Article</h2>
+
+        <div class="news-headline" id="sampleNewsTitle"></div>
+
+        <div class="sample-article-box">
+            <p id="sampleNewsBody"></p>
+        </div>
+
+        <br>
+
+        <button class="pick-btn" onclick="nextSampleNews()">Next News Article ➡</button>
+
+    </div>
+
+</div>
+
+<div class="page hidden" id="sdgPage">
+
+    <button class="back-btn" onclick="showPage('homePage')">⬅ Home</button>
+
+    <h1 class="section-title">🌍 Sustainable Development Goals</h1>
+
+    <div class="qr-box">
+        <h2 class="yellow-text">Scan to Read the SDG News Articles</h2>
+        <img src="sdgcode.png" alt="SDG QR Code">
+        <p>Students can scan this QR code to read the six SDG news articles.</p>
+    </div>
+
+    <div class="sdg-grid">
+
+        <div class="sdg-card" style="background:#dda15e;">
+            <h2>⚡ SDG 7</h2>
+            <h3>Clean Energy</h3>
+            <p>Focus: affordable, clean, and renewable energy.</p>
+            <button onclick="openArticle(0)">Taiwan starts a new offshore wind project</button>
+        </div>
+
+        <div class="sdg-card" style="background:#bc6c25;">
+            <h2>🏙️ SDG 11</h2>
+            <h3>Sustainable Cities</h3>
+            <p>Focus: safe, strong, and organized communities.</p>
+            <button onclick="openArticle(1)">Japan prepares people for earthquakes</button>
+        </div>
+
+        <div class="sdg-card" style="background:#6b705c;">
+            <h2>♻️ SDG 12</h2>
+            <h3>Responsible Use</h3>
+            <p>Focus: reduce waste and use resources wisely.</p>
+            <button onclick="openArticle(2)">South Korea reduces single-use cups</button>
+        </div>
+
+        <div class="sdg-card" style="background:#588157;">
+            <h2>🌤️ SDG 13</h2>
+            <h3>Climate Action</h3>
+            <p>Focus: protect people from climate problems.</p>
+            <button onclick="openArticle(3)">Taiwan prepares for warm weather and rain</button>
+        </div>
+
+        <div class="sdg-card" style="background:#3a5a40;">
+            <h2>🐠 SDG 14</h2>
+            <h3>Life Below Water</h3>
+            <p>Focus: protect oceans and marine animals.</p>
+            <button onclick="openArticle(4)">Indonesia works to reduce ocean plastic</button>
+        </div>
+
+        <div class="sdg-card" style="background:#344e41;">
+            <h2>🌳 SDG 15</h2>
+            <h3>Life on Land</h3>
+            <p>Focus: protect forests, animals, and land.</p>
+            <button onclick="openArticle(5)">Thailand plants trees and protects green spaces</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="page hidden" id="taskPage">
+
+    <button class="back-btn" onclick="showPage('homePage')">⬅ Home</button>
+
+    <h1 class="section-title">🎤 News Reporting Performance Task</h1>
+
+    <div class="green-screen-container">
+
+        <div class="screen" id="screenArea">
+
+            <div class="live-stamp">🔴 LIVE NEWS</div>
+
+            <div class="inside-controls">
+                <button onclick="changeBackground('weather')">🌧</button>
+                <button onclick="changeBackground('city')">🏙</button>
+                <button onclick="changeBackground('ocean')">🌊</button>
+                <button onclick="changeBackground('forest')">🌳</button>
+                <button onclick="changeBackground('energy')">⚡</button>
+                <button onclick="changeBackground('studio')">📺</button>
+                <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">🔊 Play</button>
+            </div>
+
+            <div class="news-overlay">
+                <h2 id="newsTitle">Breaking News Studio</h2>
+                <p id="newsDesc">Students may perform as news reporters.</p>
+            </div>
+
+        </div>
+
+        <div class="controls">
+            <button onclick="changeBackground('weather')">🌧 Weather</button>
+            <button onclick="changeBackground('city')">🏙 City</button>
+            <button onclick="changeBackground('ocean')">🌊 Ocean</button>
+            <button onclick="changeBackground('forest')">🌳 Forest</button>
+            <button onclick="changeBackground('energy')">⚡ Energy</button>
+            <button onclick="changeBackground('studio')">📺 Studio</button>
+            <button class="audio-btn" onclick="toggleAudio()">🔊 Play / Mute Audio</button>
+            <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal" id="articleModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeArticle()">Close</button>
+
+        <h2 id="modalTitle"></h2>
+
+        <img id="modalImage" src="" alt="News image">
+
+        <p id="modalBody"></p>
+
+        <br>
+
+        <h2>5W1H Questions</h2>
+
+        <p>1. Who is involved in the news?</p>
+        <p>2. What happened in the news?</p>
+        <p>3. When did it happen?</p>
+        <p>4. Where did it happen?</p>
+        <p>5. Why did it happen?</p>
+        <p>6. How did it happen?</p>
+
+    </div>
+
+</div>
+
+<div class="qr-popup" id="qrPopup">
+
+    <div class="qr-popup-content">
+
+        <h2>Scan to Open the Lesson</h2>
+
+        <img src="scanme.png" alt="QR Code">
+
+        <br>
+
+        <button class="qr-close" onclick="closeQR()">Close</button>
+
+    </div>
+
+</div>
+
+<script>
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(page=>{
+        page.classList.add('hidden');
+    });
+
+    document.getElementById(pageId).classList.remove('hidden');
+    window.scrollTo(0,0);
+}
+
+function openQR(){
+    document.getElementById("qrPopup").style.display = "flex";
+}
+
+function closeQR(){
+    document.getElementById("qrPopup").style.display = "none";
+}
+
+function imageFallback(img, fallbackSrc){
+    if(img.dataset.fallbackDone === "true"){return;}
+    img.dataset.fallbackDone = "true";
+    img.src = fallbackSrc;
+}
+
+function setImageWithFallback(imgElement, baseName){
+    imgElement.dataset.fallbackDone = "false";
+    imgElement.src = baseName + ".png";
+
+    imgElement.onerror = function(){
+        imageFallback(this, baseName + ".jpg");
+    };
+}
+
+function setBackgroundWithFallback(element, baseName){
+    const png = baseName + ".png";
+    const jpg = baseName + ".jpg";
+    const testImage = new Image();
+
+    testImage.onload = function(){
+        element.style.backgroundImage = "url('" + png + "')";
+    };
+
+    testImage.onerror = function(){
+        element.style.backgroundImage = "url('" + jpg + "')";
+    };
+
+    testImage.src = png;
+}
+
+const sampleNews = [
+    {
+        title:"Taiwan weather stays warm this week",
+        body:"On May 19, 2026, weather forecasters said Taiwan would have warm weather this week. Northern Taiwan may reach about 30°C. Central and southern Taiwan may reach 33°C to 35°C. Some areas may also have rain. People should drink water, bring an umbrella, and check weather updates before going outside."
+    },
+    {
+        title:"Earthquake in Guangxi, China affects thousands of residents",
+        body:"On May 18, 2026, a magnitude 5.2 earthquake hit Guangxi, China. The earthquake damaged some homes and affected many residents. Local officials helped people move to safer places. Workers also checked buildings after the shaking to keep people safe."
+    },
+    {
+        title:"Global poverty report says many people still need help",
+        body:"In 2025, the Global Multidimensional Poverty Index reported that 1.1 billion people were living in acute multidimensional poverty. The report looked at health, education, and living conditions. It showed that many families still need support with school, food, health care, and safe homes."
+    }
+];
+
+let sampleIndex = 0;
+
+function showSampleNews(){
+    document.getElementById("sampleNewsTitle").innerText = sampleNews[sampleIndex].title;
+    document.getElementById("sampleNewsBody").innerText = sampleNews[sampleIndex].body;
+}
+
+function nextSampleNews(){
+    sampleIndex++;
+    if(sampleIndex >= sampleNews.length){
+        sampleIndex = 0;
+    }
+    showSampleNews();
+}
+
+showSampleNews();
+
+const articles = [
+    {
+        title:"Taiwan starts a new offshore wind project",
+        imageBase:"sdg7taiwan",
+        body:"On March 19, 2025, an energy company reached financial close for the Fengmiao I offshore wind project near Taichung, Taiwan. The project plans to build 33 large wind turbines. The turbines will make clean electricity for companies and people in Taiwan. Workers and energy companies will help build the project. The project is expected to support Taiwan’s clean energy plans."
+    },
+    {
+        title:"Japan prepares people for earthquakes",
+        imageBase:"SDG11japan",
+        body:"In December 2025, Japan lifted a megaquake advisory after a strong earthquake happened near northern Japan. Government officials still told people to stay prepared. People were reminded to prepare emergency bags, check evacuation places, and listen to official warnings. Schools and communities also practice earthquake drills so people know what to do during an emergency."
+    },
+    {
+        title:"South Korea reduces single-use cups",
+        imageBase:"sdg12sokor",
+        body:"In 2025, South Korea continued programs to reduce single-use cups in cafes and public places. Some cafes encouraged customers to bring personal cups. Some places also used returnable cups. Customers could use a cup, return it, and the cup could be washed and used again. The program helped reduce paper and plastic cup waste."
+    },
+    {
+        title:"Taiwan prepares for warm weather and rain",
+        imageBase:"sdg13taiwan",
+        body:"On May 19, 2026, Taiwan weather forecasters said the weather would stay warm during the week. Northern Taiwan may reach about 30°C. Central and southern Taiwan may reach 33°C to 35°C. Forecasters also said more rain may come later in May. People were reminded to check weather updates and prepare for hot weather and rain."
+    },
+    {
+        title:"Indonesia works to reduce ocean plastic",
+        imageBase:"sdg14indonesia",
+        body:"In April 2025, Indonesia promoted reuse programs to reduce plastic waste. The Ministry of Environment and local groups worked with communities to encourage reusable bags, bottles, and containers. The goal was to stop plastic waste from going into rivers and oceans. People joined clean-up drives and learned how to reduce single-use plastic."
+    },
+    {
+        title:"Thailand plants trees and protects green spaces",
+        imageBase:"sdg15thai",
+        body:"In 2025, communities and local offices in Thailand worked on tree planting and green space projects. People planted trees in public areas and helped improve parks. Some groups also protected forests and natural areas. The activities gave people cooler places to rest and helped animals have safer habitats."
+    }
+];
+
+function openArticle(index){
+    document.getElementById("modalTitle").innerText = articles[index].title;
+
+    const modalImage = document.getElementById("modalImage");
+    setImageWithFallback(modalImage, articles[index].imageBase);
+
+    document.getElementById("modalBody").innerText = articles[index].body;
+    document.getElementById("articleModal").style.display = "block";
+}
+
+function closeArticle(){
+    document.getElementById("articleModal").style.display = "none";
+}
+
+const screen = document.getElementById('screenArea');
+const title = document.getElementById('newsTitle');
+const desc = document.getElementById('newsDesc');
+const bgAudio = document.getElementById('bgAudio');
+const audioBtn = document.getElementById('audioBtn');
+
+function changeBackground(type){
+    if(type === 'weather'){
+        setBackgroundWithFallback(screen, "weather");
+        title.innerText = "Weather Emergency Report";
+        desc.innerText = "Report about typhoons, floods, or climate news.";
+    }
+
+    else if(type === 'city'){
+        setBackgroundWithFallback(screen, "city");
+        title.innerText = "City Development News";
+        desc.innerText = "Report about transportation and city improvements.";
+    }
+
+    else if(type === 'ocean'){
+        setBackgroundWithFallback(screen, "ocean");
+        title.innerText = "Ocean Protection News";
+        desc.innerText = "Report about oceans and marine animals.";
+    }
+
+    else if(type === 'forest'){
+        setBackgroundWithFallback(screen, "forest");
+        title.innerText = "Forest and Wildlife News";
+        desc.innerText = "Report about forests, animals, and land protection.";
+    }
+
+    else if(type === 'energy'){
+        setBackgroundWithFallback(screen, "energy");
+        title.innerText = "Clean Energy News";
+        desc.innerText = "Report about solar, wind, or renewable energy.";
+    }
+
+    else{
+        setBackgroundWithFallback(screen, "newsroom");
+        title.innerText = "Breaking News Studio";
+        desc.innerText = "Students may perform as news reporters.";
+    }
+}
+
+function toggleAudio(){
+    if(bgAudio.paused){
+        bgAudio.play().then(()=>{
+            audioBtn.innerText = "🔇 Mute";
+        }).catch(()=>{
+            alert("Tap again to allow audio on this device.");
+        });
+    }else{
+        bgAudio.pause();
+        audioBtn.innerText = "🔊 Play";
+    }
+}
+
+function toggleFullscreen(){
+    const elem = document.getElementById("screenArea");
+
+    if (!document.fullscreenElement) {
+        elem.requestFullscreen().catch(err => {
+            alert("Fullscreen is not available on this device.");
+        });
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+changeBackground('studio');
+</script>
+
+</body>
+</html>
